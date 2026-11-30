@@ -1,22 +1,22 @@
 /*
 *   Custom colour scheme: yellow-lime and light-to-medium blue.
-*   Light mode: pale lime page, blue accents (links, headings bars, active menu).
+*   Light mode: light-blue page, pale yellow-lime cards, blue accents, black text.
 *   Dark mode: deep blue page, lime accents.
 *   This file is imported last, so these values override the theme defaults.
 */
 :root {
-    --body-background: #f1f6d6;
+    --body-background: #d4e8f8;
 
     --accent-color: #2f74b5;
     --accent-color-darker: #245a8f;
     --accent-color-text: #ffffff;
-    --body-text-color: #4a5a3a;
+    --body-text-color: #000000;
 
     --card-background: #fbfdf0;
     --card-background-selected: #e6efb8;
-    --card-text-color-main: #1d2b12;
-    --card-text-color-secondary: #556644;
-    --card-text-color-tertiary: #667755;
+    --card-text-color-main: #000000;
+    --card-text-color-secondary: #000000;
+    --card-text-color-tertiary: #000000;
     --card-separator-color: rgba(120, 150, 40, 0.25);
 
     --blockquote-background-color: rgb(232 242 176);
@@ -26,7 +26,7 @@
 
     --tr-even-background-color: #eaf2c2;
     --table-border-color: #c9d99a;
-    --scrollbar-thumb: #b9cf6a;
+    --scrollbar-thumb: #8fb8dc;
 
     &[data-scheme="dark"] {
         --body-background: #17232f;
@@ -57,5 +57,46 @@
 /* Tags shown at the top of an article, under the title and date */
 .article-tags-top {
     padding: 0 var(--card-padding);
+    margin-top: 20px;
     margin-bottom: var(--card-padding);
+}
+
+/* Profile picture fills the width of the sidebar (circle, same width as the menu) */
+.sidebar header .site-avatar {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    .site-logo {
+        display: block;
+        object-fit: cover;
+    }
+
+    /* On phones the sidebar spans the whole screen, so keep the picture a sensible size */
+    @media (max-width: 767px) {
+        max-width: 220px;
+    }
+}
+
+/* Light mode: sidebar title in black as well (dark mode keeps the lime accent) */
+:root:not([data-scheme="dark"]) .sidebar header .site-name a {
+    color: #000000;
+}
+
+/* Light mode: links, table of contents, active menu item and footer text in black too.
+   (Tag buttons keep white text on blue; dark mode keeps its light text.) */
+:root:not([data-scheme="dark"]) {
+    .article-content a,
+    .widget a,
+    .menu li.current a,
+    .menu li.current a span,
+    .site-footer,
+    .site-footer section,
+    .site-footer a {
+        color: #000000;
+    }
+
+    .menu li.current a svg {
+        stroke: #000000;
+    }
 }

@@ -53,9 +53,10 @@ params:
     widgets:
         homepage:
             - type: search
-            - type: archives
-              params:
-                  limit: 5
+            # Archives widget hidden for now; uncomment to bring it back
+            # - type: archives
+            #   params:
+            #       limit: 5
             - type: categories
               params:
                   limit: 10
@@ -100,6 +101,13 @@ menu:
           params:
               icon: mail
               newTab: false
+
+        - identifier: inspirehep
+          weight: 4
+          name: InspireHEP
+          url: https://inspirehep.net/authors/1853399
+          params:
+              icon: inspirehep
 
 related:
     includeNewer: true
