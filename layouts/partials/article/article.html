@@ -1,0 +1,18 @@
+{{/* Overrides the theme's article.html: tags are shown at the top, right under the title and date */}}
+<article class="{{ if .Params.image }}has-image {{ end }}main-article">
+    {{ partial "article/components/header" . }}
+
+    {{ if .Params.tags }}
+    <div class="article-tags-top">
+        {{ partial "article/components/tags" . }}
+    </div>
+    {{ end }}
+
+    {{ partial "article/components/content" . }}
+
+    {{ partial "article/components/footer" . }}
+
+    {{ if or .Params.math .Site.Params.article.math }}
+        {{ partialCached "article/components/math.html" . }}
+    {{ end }}
+</article>

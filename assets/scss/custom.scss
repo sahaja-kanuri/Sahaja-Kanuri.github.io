@@ -1,0 +1,61 @@
+/*
+*   Custom colour scheme: yellow-lime and light-to-medium blue.
+*   Light mode: pale lime page, blue accents (links, headings bars, active menu).
+*   Dark mode: deep blue page, lime accents.
+*   This file is imported last, so these values override the theme defaults.
+*/
+:root {
+    --body-background: #f1f6d6;
+
+    --accent-color: #2f74b5;
+    --accent-color-darker: #245a8f;
+    --accent-color-text: #ffffff;
+    --body-text-color: #4a5a3a;
+
+    --card-background: #fbfdf0;
+    --card-background-selected: #e6efb8;
+    --card-text-color-main: #1d2b12;
+    --card-text-color-secondary: #556644;
+    --card-text-color-tertiary: #667755;
+    --card-separator-color: rgba(120, 150, 40, 0.25);
+
+    --blockquote-background-color: rgb(232 242 176);
+    --link-background-color: 198, 224, 58;
+    --link-background-opacity: 0.7;
+    --link-background-opacity-hover: 0.9;
+
+    --tr-even-background-color: #eaf2c2;
+    --table-border-color: #c9d99a;
+    --scrollbar-thumb: #b9cf6a;
+
+    &[data-scheme="dark"] {
+        --body-background: #17232f;
+
+        --accent-color: #d4e85a;
+        --accent-color-darker: #b7cf3c;
+        --accent-color-text: #17232f;
+        --body-text-color: rgba(235, 242, 250, 0.75);
+
+        --card-background: #1f3041;
+        --card-background-selected: rgba(212, 232, 90, 0.16);
+        --card-text-color-main: rgba(240, 246, 252, 0.92);
+        --card-text-color-secondary: rgba(215, 228, 242, 0.75);
+        --card-text-color-tertiary: rgba(190, 208, 228, 0.55);
+        --card-separator-color: rgba(143, 190, 235, 0.2);
+
+        --blockquote-background-color: rgb(40 62 84);
+        --link-background-color: 109, 168, 224;
+        --link-background-opacity: 0.45;
+        --link-background-opacity-hover: 0.65;
+
+        --tr-even-background-color: #284057;
+        --table-border-color: #3f5d79;
+        --scrollbar-thumb: #4a6c8c;
+    }
+}
+
+/* Tags shown at the top of an article, under the title and date */
+.article-tags-top {
+    padding: 0 var(--card-padding);
+    margin-bottom: var(--card-padding);
+}

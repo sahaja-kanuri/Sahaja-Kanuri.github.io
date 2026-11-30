@@ -1,0 +1,8 @@
+{{/* Home page: shows the "About Me" content from content/_index.md instead of the article list */}}
+{{ define "body-class" }}article-page{{ end }}
+
+{{ define "main" }}
+    {{ partial "article/article.html" . }}
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}

@@ -1,0 +1,141 @@
+baseURL: https://sahaja-kanuri.github.io/
+locale: en-us
+title: Sahaja Kanuri
+copyright: Sahaja Kanuri
+
+# Theme i18n support
+DefaultContentLanguage: en
+hasCJKLanguage: false
+
+# Hugo Module import of the Stack theme (see go.mod)
+module:
+    imports:
+        - path: github.com/CaiJimmy/hugo-theme-stack/v3
+
+pagination:
+    pagerSize: 5
+
+permalinks:
+    post: /p/:slug/
+    page: /:slug/
+
+params:
+    mainSections:
+        - post
+    featuredImageField: image
+    rssFullContent: true
+
+    footer:
+        since: 2026
+        customText:
+
+    dateFormat:
+        published: Jan 02, 2006
+        lastUpdated: Jan 02, 2006 15:04 MST
+
+    sidebar:
+        subtitle: Physicist & software engineer
+        avatar:
+            enabled: true
+            local: true
+            src: img/avatar.png # assets/img/avatar.png
+
+    article:
+        math: false # enabled per post with `math: true` in front matter
+        toc: true
+        readingTime: false
+        license:
+            enabled: false
+
+    comments:
+        enabled: false
+
+    widgets:
+        homepage:
+            - type: search
+            - type: archives
+              params:
+                  limit: 5
+            - type: categories
+              params:
+                  limit: 10
+            - type: tag-cloud
+              params:
+                  limit: 10
+        page:
+            - type: toc
+
+    colorScheme:
+        toggle: true
+        default: auto
+
+    imageProcessing:
+        cover:
+            enabled: true
+        content:
+            enabled: true
+
+menu:
+    main: []
+
+    social:
+        - identifier: github
+          weight: 1
+          name: GitHub
+          url: https://github.com/sahaja-kanuri
+          params:
+              icon: brand-github
+
+        - identifier: linkedin
+          weight: 2
+          name: LinkedIn
+          url: https://www.linkedin.com/in/sahaja-kanuri-80085013a/
+          params:
+              icon: brand-linkedin
+
+        - identifier: email
+          weight: 3
+          name: Email
+          url: mailto:sahajakanuri@gmail.com
+          params:
+              icon: mail
+              newTab: false
+
+related:
+    includeNewer: true
+    threshold: 60
+    toLower: false
+    indices:
+        - name: tags
+          weight: 100
+        - name: categories
+          weight: 200
+
+markup:
+    goldmark:
+        extensions:
+            passthrough:
+                enable: true
+                delimiters:
+                    block:
+                        - - \[
+                          - \]
+                        - - $$
+                          - $$
+                    inline:
+                        - - \(
+                          - \)
+        renderer:
+            unsafe: true
+    tableOfContents:
+        endLevel: 4
+        ordered: true
+        startLevel: 2
+    highlight:
+        noClasses: false
+        codeFences: true
+        guessSyntax: true
+        lineNoStart: 1
+        lineNos: true
+        lineNumbersInTable: true
+        tabWidth: 4
