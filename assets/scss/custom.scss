@@ -1,56 +1,57 @@
 /*
-*   Custom colour scheme: yellow-lime and light-to-medium blue.
-*   Light mode: light-blue page, pale yellow-lime cards, blue accents, black text.
-*   Dark mode: deep blue page, lime accents.
+*   Custom colour scheme: warm blue, lavender and eggshell.
+*   Light mode: sage-green page (#ccdeb6), warm-white cards,
+*   khaki right-sidebar panels, navy text.
+*   Dark mode: navy page and cards (#121f2b), periwinkle accents, deeper periwinkle panels.
 *   This file is imported last, so these values override the theme defaults.
 */
 :root {
-    --body-background: #d4e8f8;
+    --body-background: #ccdeb6;
 
-    --accent-color: #2f74b5;
-    --accent-color-darker: #245a8f;
-    --accent-color-text: #ffffff;
-    --body-text-color: #000000;
+    --accent-color: #2d4a66;
+    --accent-color-darker: #223446;
+    --accent-color-text: #f6f3ea;
+    --body-text-color: #121f2b;
 
-    --card-background: #fbfdf0;
-    --card-background-selected: #e6efb8;
-    --card-text-color-main: #000000;
-    --card-text-color-secondary: #000000;
-    --card-text-color-tertiary: #000000;
-    --card-separator-color: rgba(120, 150, 40, 0.25);
+    --card-background: #fcf9f3;
+    --card-background-selected: #efe9dc;
+    --card-text-color-main: #121f2b;
+    --card-text-color-secondary: #223446;
+    --card-text-color-tertiary: #2d4a66;
+    --card-separator-color: rgba(34, 52, 70, 0.2);
 
-    --blockquote-background-color: rgb(232 242 176);
-    --link-background-color: 198, 224, 58;
-    --link-background-opacity: 0.7;
-    --link-background-opacity-hover: 0.9;
+    --blockquote-background-color: #e4ecf3;
+    --link-background-color: 120, 165, 210;
+    --link-background-opacity: 0.5;
+    --link-background-opacity-hover: 0.75;
 
-    --tr-even-background-color: #eaf2c2;
-    --table-border-color: #c9d99a;
-    --scrollbar-thumb: #8fb8dc;
+    --tr-even-background-color: #f3eee3;
+    --table-border-color: #d3dbe2;
+    --scrollbar-thumb: #7fa3c2;
 
     &[data-scheme="dark"] {
-        --body-background: #17232f;
+        --body-background: #121f2b;
 
-        --accent-color: #d4e85a;
-        --accent-color-darker: #b7cf3c;
-        --accent-color-text: #17232f;
-        --body-text-color: rgba(235, 242, 250, 0.75);
+        --accent-color: #9eabff;
+        --accent-color-darker: #b6c0ff;
+        --accent-color-text: #121f2b;
+        --body-text-color: rgba(246, 243, 234, 0.85);
 
-        --card-background: #1f3041;
-        --card-background-selected: rgba(212, 232, 90, 0.16);
-        --card-text-color-main: rgba(240, 246, 252, 0.92);
-        --card-text-color-secondary: rgba(215, 228, 242, 0.75);
-        --card-text-color-tertiary: rgba(190, 208, 228, 0.55);
-        --card-separator-color: rgba(143, 190, 235, 0.2);
+        --card-background: #1a2936;
+        --card-background-selected: rgba(158, 171, 255, 0.16);
+        --card-text-color-main: rgba(246, 243, 234, 0.92);
+        --card-text-color-secondary: rgba(236, 232, 218, 0.78);
+        --card-text-color-tertiary: rgba(220, 214, 196, 0.58);
+        --card-separator-color: rgba(158, 171, 255, 0.2);
 
-        --blockquote-background-color: rgb(40 62 84);
-        --link-background-color: 109, 168, 224;
-        --link-background-opacity: 0.45;
-        --link-background-opacity-hover: 0.65;
+        --blockquote-background-color: #223446;
+        --link-background-color: 158, 171, 255;
+        --link-background-opacity: 0.4;
+        --link-background-opacity-hover: 0.6;
 
-        --tr-even-background-color: #284057;
-        --table-border-color: #3f5d79;
-        --scrollbar-thumb: #4a6c8c;
+        --tr-even-background-color: #223446;
+        --table-border-color: #3a5068;
+        --scrollbar-thumb: #4a6178;
     }
 }
 
@@ -78,13 +79,13 @@
     }
 }
 
-/* Light mode: sidebar title in black as well (dark mode keeps the lime accent) */
+/* Light mode: sidebar title in navy (dark mode keeps the light-blue accent) */
 :root:not([data-scheme="dark"]) .sidebar header .site-name a {
-    color: #000000;
+    color: #121f2b;
 }
 
-/* Light mode: links, table of contents, active menu item and footer text in black too.
-   (Tag buttons keep white text on blue; dark mode keeps its light text.) */
+/* Light mode: links, table of contents, active menu item and footer text in navy too.
+   (Tag buttons keep eggshell text on blue; dark mode keeps its light text.) */
 :root:not([data-scheme="dark"]) {
     .article-content a,
     .widget a,
@@ -93,10 +94,64 @@
     .site-footer,
     .site-footer section,
     .site-footer a {
-        color: #000000;
+        color: #121f2b;
     }
 
     .menu li.current a svg {
-        stroke: #000000;
+        stroke: #121f2b;
+    }
+}
+
+/* Right sidebar: table of contents, category and tag buttons all share one translucent
+   lavender, so the page colour shows through softly.
+   Light mode: khaki (rgb 204, 189, 139, #ccbd8b) at 92% with navy text.
+   Dark mode: deeper periwinkle (rgb 70, 82, 160) at 92% with eggshell text. */
+:root .sidebar.right-sidebar {
+    --sidebar-panel: rgba(204, 189, 139, 0.92);
+    --sidebar-panel-text: #121f2b;
+
+    .widget--toc {
+        background-color: var(--sidebar-panel);
+        color: var(--sidebar-panel-text);
+        --card-separator-color: rgba(18, 31, 43, 0.3);
+    }
+
+    .widget--toc a,
+    .widget--toc li,
+    .widget .tagCloud-tags a {
+        color: var(--sidebar-panel-text);
+    }
+
+    .widget .tagCloud-tags a {
+        background: var(--sidebar-panel);
+    }
+
+    .widget-icon svg {
+        color: inherit;
+    }
+}
+
+:root[data-scheme="dark"] .sidebar.right-sidebar {
+    --sidebar-panel: rgba(70, 82, 160, 0.92);
+    --sidebar-panel-text: #f6f3ea;
+
+    .widget--toc {
+        --card-separator-color: rgba(246, 243, 234, 0.3);
+    }
+}
+
+/* Tags and category buttons everywhere (articles and right sidebar): pale yellow #ffedb0
+   with navy text, in both light and dark mode. */
+.article-category a,
+.article-tags a,
+:root .sidebar.right-sidebar .widget .tagCloud-tags a {
+    background-color: #ffedb0;
+    background: #ffedb0;
+    color: #121f2b;
+
+    &:hover {
+        background-color: #ffe38a;
+        background: #ffe38a;
+        color: #121f2b;
     }
 }
